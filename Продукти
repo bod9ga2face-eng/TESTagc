@@ -1,0 +1,23 @@
+CREATE TABLE #Shopping_List (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Product_Name NVARCHAR(100),
+    Price DECIMAL(10,2),
+    Quantity INT
+);
+CREATE TABLE #Fridge (
+    Item_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Product_ID INT NULL,
+    Product_Name NVARCHAR(100),
+    Quantity INT,
+    Expiration_Date DATE
+);
+INSERT INTO #Shopping_List (Product_Name, Price, Quantity) VALUES 
+(N'Молоко', 45, 2), (N'Яблуко', 30, 5), (N'Хлеб', 20, 1), 
+(N'Сыр', 110, 1), (N'Яйца', 60, 10), (N'Масло', 80, 1), 
+(N'Паста', 40, 2), (N'Томат', 70, 4), (N'Курица', 150, 1), (N'Йогурт', 25, 3);
+INSERT INTO #Fridge (Product_ID, Product_Name, Quantity, Expiration_Date) VALUES 
+(1, N'Молоко', 1, '2025-06-01'), (2, N'Яблуко', 2, '2025-06-10'), 
+(3, N'Хлеб', 1, '2025-05-25'), (4, N'Сыр', 1, '2025-06-15'), 
+(5, N'Яйца', 5, '2025-06-05'), (NULL, N'Морковь', 3, '2025-07-01'), 
+(NULL, N'Мясо', 1, '2025-05-28'), (NULL, N'Сок', 2, '2025-06-20'), 
+(NULL, N'Чеснок', 4, '2025-09-01'), (NULL, N'Рыба', 1, '2025-05-22');
